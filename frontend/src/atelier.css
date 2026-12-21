@@ -1,0 +1,22 @@
+:root{--forest:#193c40;--green:#265458;--ink:#1c3437;--muted:#586a69;--line:#d6ddda;--paper:#fcfcf8;--frame:#f5f6f2;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--rust:#ac482f;--edge:clamp(36px,5vw,84px)}
+body{background:var(--frame);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #337e91;outline-offset:3px}
+.primary,.secondary,.danger-btn{border-radius:5px;font-size:14px;font-weight:600}
+.primary,.primary:hover{background:#193c40}.primary:hover{background:#2d565a}
+.secondary{border-color:#bdc9c6;background:transparent}
+.awning{display:inline-block;width:27px;height:23px;flex:none;border-top:3px solid currentColor;border-bottom:3px solid currentColor;position:relative;transform:skew(-9deg)}
+.awning:after{content:"";position:absolute;inset:3px 1px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 8px)}
+.signin{position:relative;display:grid;grid-template-columns:1fr;place-items:center;min-height:100dvh;background:#273c35 url("./assets/store-refrigeration.webp") center 54% / cover no-repeat;isolation:isolate;padding:72px 20px}
+.signin:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(12,28,28,.26),transparent 52%,rgba(8,22,22,.06))}
+.shop-sign,.market-logo{display:flex;align-items:center;gap:13px}
+.shop-sign{position:absolute;top:34px;left:var(--edge);color:white;text-shadow:0 1px 5px #162520}
+.shop-sign strong,.market-logo b{font:700 28px/1 var(--serif);letter-spacing:.04em}
+.shop-sign span,.market-logo span{font-size:13px;border-left:1px solid currentColor;margin-left:2px;padding-left:14px;letter-spacing:.11em}
+.login-form{padding:35px 39px 37px;width:min(100%,386px);background:rgba(249,250,241,.67);backdrop-filter:blur(7px);border:1px solid #ffffff92;border-radius:9px;box-shadow:0 12px 36px #0c1a1c20}
+.login-form form{width:100%;gap:16px}
+.login-form h2{font:700 36px/1.2 var(--serif);letter-spacing:0;color:#183238;margin:0 0 5px}
+.login-form label{font-size:13px;color:#22373a;font-weight:600;gap:6px}
+.login-form input,.login-form select{width:100%;border:1px solid #849995;background:#fffffa87;color:#183238;border-radius:4px;font-size:14px;min-height:43px}
+.login-form .primary{width:100%;margin-top:5px;min-height:44px;letter-spacing:.08em}
+
+@media(max-width:760px){.shop-sign{left:20px;top:20px}.login-form{padding:28px}}

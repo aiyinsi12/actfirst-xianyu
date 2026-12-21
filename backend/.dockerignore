@@ -1,0 +1,7 @@
+*
+!pyproject.toml
+!uv.lock
+!atguigu/
+!flow_config/
+!ops/
+**/__pycache__/

@@ -1,0 +1,70 @@
+{
+  "dataset_id": 176795,
+  "dataset_url": "https://data.gov.tw/dataset/176795",
+  "publisher": "臺南市政府研究發展考核委員會",
+  "license": "政府資料開放授權條款第1版",
+  "license_url": "https://data.gov.tw/license",
+  "snapshot_date": "2026-11-26",
+  "months": {
+    "2026-01": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/5baa540b-6382-4245-8627-877b0c83b87e",
+      "source_page": "https://data.tainan.gov.tw/Resource/5baa540b-6382-4245-8627-877b0c83b87e",
+      "sha256": "7244748cac0f954fe939820891eb078fa2026f1f885114c17d3022872c9607aa",
+      "bytes": 326520
+    },
+    "2026-02": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/e9e666ab-f39d-458b-b59b-a9c76cfe4f09",
+      "source_page": "https://data.tainan.gov.tw/Resource/e9e666ab-f39d-458b-b59b-a9c76cfe4f09",
+      "sha256": "a1a8c90eead621f5795ed21b20757b69efec86330bf26cbff16d422fe5a48fe7",
+      "bytes": 311004
+    },
+    "2026-03": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/056d4217-c5fd-4f39-8f24-1c8e4bb97af3",
+      "source_page": "https://data.tainan.gov.tw/Resource/056d4217-c5fd-4f39-8f24-1c8e4bb97af3",
+      "sha256": "d9fcdacfc1cbee9a1c79a58d852f1390dc80b540a53a5bae39f580ad0cd0bc20",
+      "bytes": 386002
+    },
+    "2026-04": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/f01829db-297e-4246-aa61-a2329dca4d46",
+      "source_page": "https://data.tainan.gov.tw/Resource/f01829db-297e-4246-aa61-a2329dca4d46",
+      "sha256": "4e7474b43740a5e1f3aaa4b17a794fc3eeb099b699fde2360b0f1c43f0925f41",
+      "bytes": 420761
+    },
+    "2026-05": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/d589ebd3-9496-42e5-b149-3fd07ecb1489",
+      "source_page": "https://data.tainan.gov.tw/Resource/d589ebd3-9496-42e5-b149-3fd07ecb1489",
+      "sha256": "ff04241223938f49a875aff53a8fc24dcfb98af59aac6dec24f91244fa556a69",
+      "bytes": 414169
+    },
+    "2026-06": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/5a37930b-7f2b-47e5-9f33-8e82f1ac58f9",
+      "source_page": "https://data.tainan.gov.tw/Resource/5a37930b-7f2b-47e5-9f33-8e82f1ac58f9",
+      "sha256": "6bf1bca97acf4c757e51f67a47d112354eb73ec179052d227dcc37e4de2d39f0",
+      "bytes": 571587
+    },
+    "2026-07": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/fc62b90f-53b5-4b7c-923c-8c127053a074",
+      "source_page": "https://data.tainan.gov.tw/Resource/fc62b90f-53b5-4b7c-923c-8c127053a074",
+      "sha256": "ab0f34613542c7821f1b56f967a1a9ae14698258ac1496ac291379a559b96de1",
+      "bytes": 512212
+    },
+    "2026-08": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/4301294f-07bd-4559-81ce-669e75be4b7a",
+      "source_page": "https://data.tainan.gov.tw/Resource/4301294f-07bd-4559-81ce-669e75be4b7a",
+      "sha256": "09676db405038cced536b72115b5b50589cc9a28315668e699ed9b9ea5d6eb37",
+      "bytes": 611788
+    },
+    "2026-09": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/3586cf16-e563-4732-b68c-5dc6349c3d11",
+      "source_page": "https://data.tainan.gov.tw/Resource/3586cf16-e563-4732-b68c-5dc6349c3d11",
+      "sha256": "b5875404da02469e9317931bc0b5755ac9885002829ff5b13d53bd8e2540beca",
+      "bytes": 604846
+    },
+    "2026-10": {
+      "source_url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/01580cf1-5319-4c4b-89f9-9a1eb4bd0a22",
+      "source_page": "https://data.tainan.gov.tw/Resource/01580cf1-5319-4c4b-89f9-9a1eb4bd0a22",
+      "sha256": "a019e2924db1d199da8b7bd843c9afbaec99cccdb7974c98b047c8e67a055802",
+      "bytes": 536345
+    }
+  }
+}

@@ -1,0 +1,93 @@
+name: actfirst-xianyu-course
+
+x-backend: &backend
+  image: ${OPS_IMAGE:-actfirst-xianyu-course-api:local}
+  build: ./backend
+x-app-env: &app-env
+  MYSQL_HOST: mysql
+  OPS_DATABASE: store_ops_tainan_course
+  OPS_DB_USER: ${OPS_DB_USER:-store_ops_app}
+  OPS_DB_PASSWORD: ${OPS_DB_PASSWORD:-local-ops-app}
+  OPS_MODE: ${OPS_MODE:-demo}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-local-demo-2026}
+  OPS_SAMPLE_PROFILE: ${OPS_SAMPLE_PROFILE:-standard}
+  OPS_AGENT_DISPATCH_MODE: ${OPS_AGENT_DISPATCH_MODE:-off}
+  OPS_AGENT_ADVISORY_REGIONS: ${OPS_AGENT_ADVISORY_REGIONS:-}
+  OPS_AGENT_ADVISORY_INTERVAL_SECONDS: ${OPS_AGENT_ADVISORY_INTERVAL_SECONDS:-300}
+  DEMO_BASE_TIME: ${DEMO_BASE_TIME:-2026-11-26T01:00:00Z}
+  LLM_MODEL: ${LLM_MODEL:-qwen3.5:4b}
+  OLLAMA_MODEL: ${LLM_MODEL:-qwen3.5:4b}
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  LLM_API_KEY: ollama
+  OPS_ATTACHMENT_DIR: /var/lib/storeops/files
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_ROOT_HOST: "%"
+    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data_customer:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql --protocol=tcp -h127.0.0.1 -uroot -Nse 'SELECT 1'"]
+      interval: 4s
+      timeout: 4s
+      retries: 40
+
+  migrator:
+    <<: *backend
+    restart: "no"
+    command: ["/bin/sh", "-ec", "python -m ops.migrate && exec python -m ops.tainan_import import --months 1-10 --snapshot-dir /data/tainan/2026"]
+    environment:
+      <<: *app-env
+      OPS_BOOTSTRAP_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      OPS_INITIAL_ADMIN_PASSWORD: ${OPS_INITIAL_ADMIN_PASSWORD:-}
+      OPS_RESET_PASSWORD: ${OPS_RESET_PASSWORD:-local-ops-reset}
+    volumes:
+      - evidence:/var/lib/storeops/files
+      - ./data/tainan/2026:/data/tainan/2026:ro
+    depends_on:
+      mysql: {condition: service_healthy}
+
+  customer-service:
+    <<: *backend
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      OPS_PUBLIC_DISPATCH: "1"
+      ALLOW_DEMO_RESET: "false"
+      OPS_RESET_PASSWORD: ${OPS_RESET_PASSWORD:-local-ops-reset}
+    volumes:
+      - evidence:/var/lib/storeops/files
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:18082/api/health',timeout=3)"]
+      interval: 6s
+      timeout: 5s
+      retries: 15
+
+  worker:
+    <<: *backend
+    restart: unless-stopped
+    command: ["python","-m","ops.worker"]
+    environment: *app-env
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+
+  frontend:
+    image: ${OPS_WEB_IMAGE:-actfirst-xianyu-course-web:local}
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${OPS_WEB_PORT:-5197}:80"
+    depends_on:
+      customer-service: {condition: service_healthy}
+
+volumes:
+  mysql_data_customer:
+  evidence:
